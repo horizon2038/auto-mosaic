@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#3b3851"/><stop offset="1" stop-color="#161521"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#817c94"/><stop offset="1" stop-color="#0e0e18"/>
+    </linearGradient>
+  </defs>
+  <rect x="102" y="102" width="820" height="820" rx="187" fill="url(#base)" stroke="url(#edge)" stroke-width="6"/>
+  <g>
+    <rect x="248" y="248" width="160" height="160" rx="31" fill="#b9a8ff"/>
+    <rect x="432" y="248" width="160" height="160" rx="31" fill="#e0d7ff"/>
+    <rect x="616" y="248" width="160" height="160" rx="31" fill="#8773ef"/>
+    <rect x="248" y="432" width="160" height="160" rx="31" fill="#8d74ff"/>
+    <rect x="432" y="432" width="160" height="160" rx="31" fill="#b6a6ff"/>
+    <rect x="616" y="432" width="160" height="160" rx="31" fill="#dbd1ff"/>
+    <rect x="248" y="616" width="160" height="160" rx="31" fill="#6954d2"/>
+    <rect x="432" y="616" width="160" height="160" rx="31" fill="#927aff"/>
+    <rect x="616" y="616" width="160" height="160" rx="31" fill="#b7a9ff"/>
+  </g>
+</svg>

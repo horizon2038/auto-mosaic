@@ -1,0 +1,51 @@
+[package]
+name = "infrastructure"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "../infrastructure.rs"
+
+[dependencies]
+application.workspace = true
+anyhow = "1"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tiff"] }
+pollster = "0.4"
+tempfile = "3"
+wgpu = { version = "30.0.2", default-features = false, features = ["std", "wgsl"] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.13", default-features = false }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.13", default-features = false }
+rfd = "0.17.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.13", default-features = false, features = ["font-kit"] }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.13", default-features = false, features = ["runtime_shaders", "font-kit"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.13", default-features = false, features = ["wayland", "x11"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+wgpu = { version = "30.0.2", default-features = false, features = ["dx12"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[target.'cfg(not(target_vendor = "apple"))'.dependencies]
+wgpu = { version = "30.0.2", default-features = false, features = ["vulkan"] }
+rustface = { version = "0.1.7", default-features = false }
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+wgpu = { version = "30.0.2", default-features = false, features = ["metal"] }
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSDictionary", "NSError", "NSEnumerator"] }
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["CFData"] }
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = ["CGImage", "CGColorSpace", "CGDataProvider"] }
+objc2-vision = { version = "0.3.2", default-features = false, features = ["std", "VNRequest", "VNRequestHandler", "VNDetectFaceRectanglesRequest", "VNObservation", "objc2-core-foundation", "objc2-core-graphics"] }
+
+[dev-dependencies]
+rustface = { version = "0.1.7", default-features = false }

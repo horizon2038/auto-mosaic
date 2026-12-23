@@ -1,0 +1,7 @@
+/target
+.DS_Store
+/dist/
+/src/infrastructure/android/.gradle/
+/src/infrastructure/android/build/
+/src/infrastructure/android/local.properties
+/src/infrastructure/ios/*.xcodeproj/
