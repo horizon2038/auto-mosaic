@@ -1,10 +1,15 @@
-use application::{
-    Application,
-    ports::{Accelerator, Frontend},
-};
-use infrastructure::{Files, Gpu, Images, NativeDetector};
+use application::{Application, ports::Frontend};
+use infrastructure::{Images, NativeDetector};
 
+#[cfg(target_arch = "wasm32")]
 fn build() -> Application {
+    Application::in_memory(Box::<NativeDetector>::default(), Box::new(Images))
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn build() -> Application {
+    use application::ports::Accelerator;
+    use infrastructure::{Files, Gpu};
     let detector: Box<NativeDetector> = Box::default();
     let accelerator = Gpu::new()
         .inspect_err(|e| eprintln!("WebGPU: {e}"))
@@ -14,7 +19,10 @@ fn build() -> Application {
 }
 
 pub fn main() {
-    #[cfg(not(any(target_os = "ios", target_os = "android")))]
+    #[cfg(target_arch = "wasm32")]
+    let frontend = infrastructure::web::Browser::new(infrastructure::web::WebGpu);
+
+    #[cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))]
     let frontend = infrastructure::Desktop::new(std::rc::Rc::new(infrastructure::Dialogs));
 
     #[cfg(any(target_os = "ios", target_os = "android"))]

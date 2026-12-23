@@ -76,7 +76,7 @@ private struct Editor: View {
                     saving = true
                 } else {
                     image = UIImage(data: data)
-                    message = status & 8 != 0 ? "顔検出に失敗しました。手動で追加できます" : "隠したい範囲をドラッグで追加できます"
+                    message = status & 8 != 0 ? "顔検出に失敗しました" : "ドラッグで範囲を追加"
                 }
             } catch {
                 message = "画像を処理できませんでした"

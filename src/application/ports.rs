@@ -19,6 +19,12 @@ pub trait Accelerator: Send + Sync {
     fn render(&self, source: &Raster, plan: &Plan) -> Result<Raster>;
 }
 
+/// An accelerator whose result must be awaited without blocking the host.
+pub trait AsyncAccelerator {
+    fn name(&self) -> &'static str;
+    fn render(&self, source: &Raster, plan: &Plan) -> impl Future<Output = Result<Raster>>;
+}
+
 pub trait ImageCodec: Send + Sync {
     fn decode(&self, encoded: &[u8]) -> Result<Raster>;
     fn encode(&self, pixels: &Raster, format: Format) -> Result<Vec<u8>>;

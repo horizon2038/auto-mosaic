@@ -11,6 +11,7 @@ license = "MIT"
 publish = false
 
 [workspace.dependencies]
+wasm-bindgen = "=0.2.130"
 domain = { path = "src/domain" }
 domain_service = { path = "src/domain_service" }
 application = { path = "src/application" }
@@ -27,6 +28,15 @@ publish.workspace = true
 [dependencies]
 application.workspace = true
 infrastructure.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen.workspace = true
+
+[profile.web]
+inherits = "release"
+lto = "thin"
+strip = "debuginfo"
+codegen-units = 1
 
 [profile.dev]
 debug = 0

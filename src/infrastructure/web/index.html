@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>Auto Mosaic</title>
+  <style>
+    html { color-scheme:dark; background:#101116; }
+    body { margin:0; min-height:100svh; display:grid; place-items:center; }
+    main { width:min(1100px,94%); padding:3vh 0; }
+    @media(max-width:600px) { main { padding:0; width:100%; } }
+  </style>
+  <script type="module" src="./auto-mosaic.js"></script>
+</head>
+<body>
+  <main>
+    <auto-mosaic></auto-mosaic>
+    <noscript>JavaScript が必要です</noscript>
+  </main>
+</body>
+</html>

@@ -1,20 +1,12 @@
-use anyhow::{Context, Result, ensure};
-use application::{
-    Format, Raster,
-    ports::{FileStore, ImageCodec},
-};
+use anyhow::{Result, ensure};
+use application::{Format, Raster, ports::ImageCodec};
 use image::{
     DynamicImage, ImageBuffer, ImageDecoder, ImageFormat, ImageReader, Rgba, RgbaImage,
     codecs::jpeg::JpegEncoder,
 };
-use std::{
-    io::{Cursor, Write},
-    path::Path,
-};
-use tempfile::NamedTempFile;
+use std::io::Cursor;
 
 pub struct Images;
-pub struct Files;
 
 pub(crate) fn view(pixels: &Raster) -> ImageBuffer<Rgba<u8>, &[u8]> {
     ImageBuffer::from_raw(pixels.width(), pixels.height(), pixels.bytes()).unwrap()
@@ -24,7 +16,7 @@ fn decode(mut decoder: impl ImageDecoder) -> Result<RgbaImage> {
     let (w, h) = decoder.dimensions();
     ensure!(
         Raster::supports((w, h)),
-        "画像の上限は6,400万画素、長辺32,768ピクセルです"
+        "上限は6,400万画素，長辺32,768ピクセルです"
     );
     let orientation = decoder.orientation()?;
     let mut image = DynamicImage::from_decoder(decoder)?;
@@ -58,22 +50,30 @@ impl ImageCodec for Images {
     }
 }
 
-impl FileStore for Files {
-    fn read(&self, path: &Path) -> application::Result<Vec<u8>> {
+#[cfg(not(target_arch = "wasm32"))]
+pub struct Files;
+
+#[cfg(not(target_arch = "wasm32"))]
+impl application::ports::FileStore for Files {
+    fn read(&self, path: &std::path::Path) -> application::Result<Vec<u8>> {
         Ok(std::fs::read(path)?)
     }
 
     fn write_copy(
         &self,
-        source: Option<&Path>,
-        path: &Path,
+        source: Option<&std::path::Path>,
+        path: &std::path::Path,
         bytes: &[u8],
     ) -> application::Result<()> {
+        use anyhow::Context;
+        use std::io::Write;
+        use tempfile::NamedTempFile;
+
         if let Some(src) = source
             && path.exists()
             && src.canonicalize()? == path.canonicalize()?
         {
-            return Err("元画像は上書きできません。別の名前で保存してください".into());
+            return Err("元画像は上書きできません".into());
         }
         let mut tmp = NamedTempFile::new_in(path.parent().context("保存先が見つかりません")?)?;
         tmp.write_all(bytes)?;

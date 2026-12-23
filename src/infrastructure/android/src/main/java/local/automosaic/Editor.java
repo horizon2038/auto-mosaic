@@ -98,8 +98,7 @@ public final class Editor extends Activity {
                     flags = state;
                     if (image != null) pad.setImageBitmap(image);
                     update(false, saving ? "保存しました" :
-                            (flags & 8) != 0 ? "顔検出に失敗しました。ドラッグで手動追加できます" :
-                            "隠したい範囲をドラッグで追加できます");
+                            (flags & 8) != 0 ? "顔検出に失敗しました" : "ドラッグで範囲を追加");
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> update(false, "画像を処理できませんでした"));

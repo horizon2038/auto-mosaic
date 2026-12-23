@@ -427,11 +427,11 @@ impl Studio {
             .overflow_y_scroll()
             .track_scroll(&self.layout.list)
             .px(px(13.));
-        if faces == 0 {
+        if edit.regions().is_empty() {
             let text = if photo.doc.detection_failed() {
-                "顔検出に失敗しました。画像をドラッグして手動で追加してください。"
+                "顔検出に失敗しました"
             } else {
-                "顔が見つかりませんでした。画像をドラッグして手動で追加できます。"
+                "顔が見つかりませんでした"
             };
             list = list.child(
                 div()
@@ -573,17 +573,6 @@ impl Studio {
                     .child(list)
                     .child(indicator),
             )
-            .when(!compact && faces > 0, |el| {
-                el.child(
-                    div()
-                        .mx(px(PAD))
-                        .mb(px(18.))
-                        .text_color(rgb(DIM))
-                        .text_size(px(12.))
-                        .line_height(px(20.))
-                        .child("検出漏れがある場合は、画像上をドラッグして追加できます。"),
-                )
-            })
     }
 
     fn sidebar(&self, compact: bool, cx: &mut Context<Self>) -> impl IntoElement {
